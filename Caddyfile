@@ -1,0 +1,4 @@
+app.casasir.com {
+	encode gzip
+	reverse_proxy cibertools:8000
+}

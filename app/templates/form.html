@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h1>{{ titulo }}</h1>
+  <form method="post" class="formulario">
+    <label>Nombre
+      <input name="nombre" required maxlength="60" value="{{ h['nombre'] or '' }}">
+    </label>
+    <label>Categoría
+      <select name="categoria" required>
+        {% for c in categorias %}
+        <option {% if h['categoria'] == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Descripción
+      <textarea name="descripcion" rows="4" maxlength="300">{{ h['descripcion'] or '' }}</textarea>
+    </label>
+    <div class="acciones">
+      <button class="boton">Guardar</button>
+      <a class="enlace" href="{{ url_for('index') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="hero">
+  <h1>La caja de herramientas de los de ASIR</h1>
+  <p>Inventario de ciberherramientas desplegado con GitHub Actions: lint, test, build, scan y deploy.</p>
+  <form class="buscar" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Buscar por nombre o categoría…">
+    <button class="boton">Buscar</button>
+  </form>
+</section>
+
+<section class="rejilla">
+  {% for h in herramientas %}
+  <article class="tarjeta">
+    <span class="chip">{{ h.categoria }}</span>
+    <h2>{{ h.nombre }}</h2>
+    <p>{{ h.descripcion or "Sin descripción." }}</p>
+    <div class="acciones">
+      <a class="enlace" href="{{ url_for('editar', hid=h.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('borrar', hid=h.id) }}" onsubmit="return confirm('¿Borrar {{ h.nombre }}?')">
+        <button class="enlace peligro">Borrar</button>
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <p class="vacio">No hay herramientas{% if q %} que coincidan con «{{ q }}»{% endif %}.</p>
+  {% endfor %}
+</section>
+{% endblock %}

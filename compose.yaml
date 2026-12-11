@@ -1,0 +1,43 @@
+name: app-casasir
+
+services:
+  cibertools:
+    image: ghcr.io/guillermoogallego13/app-casasir:latest
+    build: .
+    container_name: cibertools
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-cambia-esta-clave}
+    volumes:
+      - cibertools-datos:/data
+    networks:
+      - cibertools-red
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy-casasir
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-casasir-datos:/data
+      - caddy-casasir-config:/config
+    depends_on:
+      - cibertools
+    networks:
+      - cibertools-red
+
+volumes:
+  cibertools-datos:
+    name: cibertools-datos
+  caddy-casasir-datos:
+    name: caddy-casasir-datos
+  caddy-casasir-config:
+    name: caddy-casasir-config
+
+networks:
+  cibertools-red:
+    name: cibertools-red
