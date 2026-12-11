@@ -75,20 +75,7 @@ Tiene 2 pruebas de pytest nuevas (7 en total).
 
 ## 4. Adminer y Portainer sin exponerlos de forma insegura
 
-Realizado en parte: **Portainer**. Adminer no se ha hecho por falta de tiempo.
-
-Portainer (contenedor `portainer` en sauron) **no publica ningún puerto a Internet**: solo es accesible desde la red interna de Docker. Para administrarlo se abre un **túnel SSH** desde el PC con el alias `sauron-guillermo` (usuario guillermo, autenticación por clave):
-
-```
-ssh -N -L 9000:172.21.0.6:9000 sauron-guillermo
-```
-
-- `-N`: no abre shell, solo el túnel.
-- `-L 9000:172.21.0.6:9000`: el puerto 9000 del PC se reenvía, cifrado por SSH, al puerto 9000 del contenedor Portainer (IP interna obtenida con `docker inspect portainer`).
-
-Con el túnel abierto se entra en **http://localhost:9000**. Sin acceso SSH a sauron no hay forma de llegar a Portainer.
-
-![Portainer a través del túnel SSH en localhost:9000](docs/capturas/10-portainer-tunel.png)
+No realizado por falta de tiempo.
 
 ## 5. Varios subdominios con Let's Encrypt mediante Caddy
 
