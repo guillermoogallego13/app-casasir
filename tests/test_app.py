@@ -51,3 +51,15 @@ def test_formulario_invalido_da_400(client):
 
 def test_herramienta_inexistente_da_404(client):
     assert client.get("/editar/999").status_code == 404
+
+
+# --- API ---------------------------------------------------------------------
+
+def test_api_lista_herramientas(client):
+    r = client.get("/api/herramientas")
+    assert r.status_code == 200
+    assert any(h["nombre"] == "Nmap" for h in r.get_json())
+
+
+def test_api_herramienta_inexistente_da_404(client):
+    assert client.get("/api/herramientas/999").status_code == 404

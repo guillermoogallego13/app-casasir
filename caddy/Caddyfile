@@ -1,0 +1,17 @@
+# Aplicación web (CRUD)
+app.casasir.com {
+	encode gzip
+	reverse_proxy cibertools:8000
+}
+
+# API REST del CRUD: https://api.casasir.com/herramientas -> /api/herramientas
+api.casasir.com {
+	encode gzip
+	rewrite * /api{uri}
+	reverse_proxy cibertools:8000
+}
+
+# www redirige a la aplicación
+www.casasir.com {
+	redir https://app.casasir.com{uri} permanent
+}

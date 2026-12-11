@@ -133,7 +133,8 @@ jobs:
           cd ~/stacks/app-casasir;
           git pull --ff-only;
           docker compose pull;
-          docker compose up -d'
+          docker compose up -d;
+          docker exec caddy-casasir caddy reload --config /etc/caddy/Caddyfile'
 
       - name: Comprobar que /health responde 200
         run: |

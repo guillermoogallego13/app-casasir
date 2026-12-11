@@ -95,6 +95,32 @@ def create_app(test_config=None):
         get_db().execute("SELECT 1")
         return jsonify(status="ok", version=app.config["APP_VERSION"]), 200
 
+    # --- API REST (publicada en https://api.casasir.com) -------------------
+    @app.get("/api/")
+    def api_index():
+        return jsonify(
+            servicio="Cibertools API",
+            version=app.config["APP_VERSION"],
+            endpoints=["/herramientas", "/herramientas/<id>", "/categorias", "/health"],
+        )
+
+    @app.get("/api/health")
+    def api_health():
+        return health()
+
+    @app.get("/api/categorias")
+    def api_categorias():
+        return jsonify(CATEGORIAS)
+
+    @app.get("/api/herramientas")
+    def api_herramientas():
+        filas = get_db().execute("SELECT * FROM herramientas ORDER BY nombre COLLATE NOCASE")
+        return jsonify([dict(f) for f in filas])
+
+    @app.get("/api/herramientas/<int:hid>")
+    def api_herramienta(hid):
+        return jsonify(dict(_herramienta(hid)))
+
     @app.get("/")
     def index():
         q = request.args.get("q", "").strip()
