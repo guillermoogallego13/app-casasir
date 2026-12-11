@@ -76,3 +76,4 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--acento2); b
   padding: 1rem 2rem; border-top: 1px solid var(--borde); color: var(--suave); font-size: .85rem;
 }
 .version { font-family: ui-monospace, monospace; color: var(--acento); }
+.reloj { color: var(--texto); font-variant-numeric: tabular-nums; }

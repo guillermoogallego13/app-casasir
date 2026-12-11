@@ -20,8 +20,17 @@
   </main>
 
   <footer class="pie">
-    <span>Guillermo Gallego López · 11/12/2026 12:28 · 2º ASIR · IES Politécnico Jesús Marín</span>
+    <span>Guillermo Gallego López · <span id="reloj" class="reloj"></span> · 2º ASIR · IES Politécnico Jesús Marín</span>
     <span class="version">versión {{ version }}</span>
   </footer>
+  <script>
+    // Hora en directo (Madrid) en el pie, actualizada cada segundo
+    const reloj = document.getElementById("reloj");
+    const pintar = () => reloj.textContent = new Date().toLocaleString("es-ES", {
+      timeZone: "Europe/Madrid", dateStyle: "short", timeStyle: "medium"
+    });
+    pintar();
+    setInterval(pintar, 1000);
+  </script>
 </body>
 </html>
