@@ -7,6 +7,18 @@
 
 Aplicación Flask CRUD (**Cibertools**, inventario de ciberherramientas con SQLite) desplegada en el VPS **sauron** (79.137.76.223) con Docker Compose y **Caddy** como proxy inverso con HTTPS automático. Todas las URLs para comprobarlo están en el [README](README.md); ninguna necesita identificación.
 
+## Dominios y subdominios utilizados
+
+Dominio **casasir.com**: todos los registros A apuntan al VPS **sauron** (79.137.76.223) y cada subdominio lleva su certificado de Let's Encrypt obtenido por Caddy.
+
+| Dominio / subdominio | Qué sirve | Punto del examen |
+|---|---|---|
+| https://app.casasir.com | Aplicación web Cibertools (CRUD) | 10 |
+| https://app.casasir.com/health | Health check que comprueba la etapa deploy | 10 |
+| https://api.casasir.com | API REST del CRUD en JSON (`/herramientas`, `/categorias`, `/health`) | 3 y 5 |
+| https://www.casasir.com | Redirección permanente (301) a app.casasir.com | 5 |
+| ghcr.io/guillermoogallego13/app-casasir | Imagen Docker publicada en GHCR (etiquetas SHA y `latest`) | 10 |
+
 ## Herramientas de seguridad utilizadas
 
 | Herramienta / medida | Para qué | Dónde |
